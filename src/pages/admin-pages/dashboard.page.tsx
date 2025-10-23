@@ -2,6 +2,7 @@
 import AdminLayout from '@/components/admin-components/admin-layout.component';
 import StatsCard from '@/components/admin-components/stats-card.component';
 import QuickActions from '@/components/admin-components/quick-actions.component';
+import RecentActivity from '@/components/admin-components/recent-activity.component';
 import React, { useEffect, useState } from 'react';
 import { 
   getTotalUsersCount, 
@@ -336,8 +337,11 @@ const DashboardPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Actions Rapides */}
-        <QuickActions />
+        {/* Actions Rapides et Activités Récentes */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          <QuickActions />
+          <RecentActivity />
+        </div>
 
         {/* Quick Info */}
         <div className="bg-gradient-to-r from-blue/5 to-purple-50 rounded-xl border border-blue/20 p-6">
