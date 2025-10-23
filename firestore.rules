@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Collection Users - Les utilisateurs peuvent lire et écrire leurs propres données
+    match /Users/{email} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.token.email == email;
+    }
+    
+    // Collection Categories - Lecture publique, écriture pour authentifiés
+    match /Categories/{categoryId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Collection Products - Lecture publique, écriture pour authentifiés
+    match /Products/{productId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Collection Innovations - Lecture publique, écriture pour authentifiés
+    match /Innovations/{innovationId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Collection Blogs - Lecture publique, écriture pour authentifiés
+    match /Blogs/{blogId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}
+

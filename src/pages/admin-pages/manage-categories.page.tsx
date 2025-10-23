@@ -7,10 +7,12 @@ import {
 } from "@/store/categories/categories.actions";
 import { Category } from "@/api/types";
 import { selectCategories, selectCategoriesLoading } from "@/store/categories/categories.selector";
+import AdminLayout from "@/components/admin-components/admin-layout.component";
 import BaseButton, { buttonType } from "@/components/base-button/base-button.component";
 import GenericInput from "@/components/generic-input/generic-input.component";
 import LoaderLayout from "@/components/loader/loader-layout.component";
 import { setErrorToast } from "@/store/toast/toast.actions";
+import { FiPlus, FiEdit, FiCheckCircle, FiXCircle } from "react-icons/fi";
 
 type FormState = {
   categoryName: string;
@@ -111,68 +113,107 @@ const ManageCategoriesPage: React.FC = () => {
   };
 
   return (
-    <div className="container mx-auto py-4">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Gérer les Catégories</h1>
-        <BaseButton
-          clickHandler={openCreateModal}
-          className="!px-4 !py-2"
-        >
-          Creér une categorie
-        </BaseButton>
-      </div>
+    <AdminLayout>
+      <div className="space-y-6">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
+              Gestion des Catégories
+            </h2>
+            <p className="text-gray-600 mt-1">
+              {categories?.length || 0} catégorie{categories && categories.length > 1 ? 's' : ''}
+            </p>
+          </div>
+          <BaseButton
+            clickHandler={openCreateModal}
+            className="flex items-center gap-2"
+          >
+            <FiPlus className="w-5 h-5" />
+            Créer une Catégorie
+          </BaseButton>
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 xl:flex xl:flex-wrap xl:items-center justify-start">
-        {categories && categories.length > 0 ?
-          <>
-            {
-              categories.map((category) => (
-                <div key={category.categoryId} className="bg-white shadow-dark-transparent shadow-md w-full max-w-[32rem] xl:max-w-[24rem] rounded-lg border border-dark-variant p-4 flex flex-col gap-2 items-start">
-                  <h2 className="text-2xl text-dark/70 text-left font-semibold mb-2">{category.categoryName}</h2>
-                  <p className="text-dark text-sm">
-                    Créée: {new Date(category.createdAt).toLocaleDateString('fr-FR', {day:'2-digit', month:'2-digit', year:'numeric'})}
-                  </p>
-                  <div className="flex items-center justify-between gap-2 p-2 w-full">
-                    <BaseButton
-                      clickHandler={() => openEditModal(category)}
-                      type={buttonType.green}
-                      rounded={false}
-                      className="!px-3 !py-1"
+        {/* Categories Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {categories && categories.length > 0 ? (
+            categories.map((category) => (
+              <div
+                key={category.categoryId}
+                className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-200"
+              >
+                <div className="flex items-start justify-between mb-4">
+                  <h3 className="text-xl font-semibold text-gray-900">
+                    {category.categoryName}
+                  </h3>
+                  <span
+                    className={`
+                      px-2 py-1 rounded-full text-xs font-medium
+                      ${category.disabled ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}
+                    `}
+                  >
+                    {category.disabled ? 'Désactivé' : 'Actif'}
+                  </span>
+                </div>
+
+                <p className="text-sm text-gray-600 mb-4">
+                  Créée le {new Date(category.createdAt).toLocaleDateString('fr-FR', {
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric'
+                  })}
+                </p>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => openEditModal(category)}
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-blue text-white rounded-lg hover:bg-blue/90 transition-colors"
+                  >
+                    <FiEdit className="w-4 h-4" />
+                    Modifier
+                  </button>
+                  {!category.disabled ? (
+                    <button
+                      onClick={() => openDeleteModal(category)}
+                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
                     >
-                      Modifier
-                    </BaseButton>
-                    {!category.disabled ?
-                      <BaseButton clickHandler={() => openDeleteModal(category)} rounded={false} type={buttonType.clear}
-                        className="!bg-red-500 !border-red-400  text-white !px-3 !py-1"
-                      >
-                        Desactiver
-                      </BaseButton> :
-                      <BaseButton clickHandler={() => handleEnableCategory(category)} rounded={false}
-                        className=" text-white !px-3 !py-1"
-                      >
-                        Activer
-                      </BaseButton>
-                    }
-                  </div>
-                </div>)
-              )
-            }
-          </> :
-          <p className="col-span-full text-center text-gray-500">Pas de catégories</p>
-        }
+                      <FiXCircle className="w-4 h-4" />
+                      Désactiver
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => handleEnableCategory(category)}
+                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors"
+                    >
+                      <FiCheckCircle className="w-4 h-4" />
+                      Activer
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="col-span-full text-center py-12">
+              <p className="text-gray-500 text-lg">Aucune catégorie disponible</p>
+              <p className="text-gray-400 text-sm mt-2">Créez votre première catégorie pour commencer</p>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Modal for Create/Edit Category */}
       {isEditModalOpen && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-10">
-          <div className="bg-white rounded px-6 py-4 w-full max-w-[24rem]">
-            <h2 className="text-xl font-bold mb-4">
-              {isEditing ? "Edit Category" : "Create Category"}
-            </h2>
-            <form onSubmit={handleSubmit}>
-
+        <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50 p-4">
+          <div className="bg-white rounded-lg shadow-2xl w-full max-w-md">
+            <div className="border-b border-gray-200 px-6 py-4">
+              <h2 className="text-2xl font-bold text-gray-900">
+                {isEditing ? "Modifier la Catégorie" : "Créer une Catégorie"}
+              </h2>
+            </div>
+            
+            <form onSubmit={handleSubmit} className="p-6">
               <GenericInput
-                label="Category Name"
+                label="Nom de la Catégorie"
                 type="text"
                 id="categoryName"
                 name="categoryName"
@@ -180,45 +221,55 @@ const ManageCategoriesPage: React.FC = () => {
                 onChange={handleNameChange}
               />
 
-              <div className="flex items-center justify-between px-2 py-4">
+              <div className="flex items-center justify-end gap-3 mt-6">
                 <BaseButton
                   clickHandler={closeEditModal}
-                  type={buttonType.clear}
+                  type={buttonType.default}
                   submitType="button"
-                  className="!px-4 !py-[0.4rem]"
                 >
-                  Cancel
+                  Annuler
                 </BaseButton>
-                <BaseButton submitType="submit" className="!px-4 !py-[0.4rem]">
-                  {isEditing ? "Update" : "Create"}
+                <BaseButton submitType="submit" type={buttonType.green}>
+                  {isEditing ? "Mettre à Jour" : "Créer"}
                 </BaseButton>
               </div>
             </form>
           </div>
         </div>
       )}
+
+      {/* Delete Confirmation Modal */}
       {(isDeleteModalOpen && selectedCategory) && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-10">
-          <div className="bg-white rounded px-6 py-4 w-full max-w-[24rem]">
-            <h2 className="text-xl font-semibold mb-4"> Voulez-vous désactiver <span className="text-dark/80 font-bold">{selectedCategory.categoryName}</span> ? </h2>
-            <div className="flex items-center justify-between px-2 py-4">
-              <BaseButton clickHandler={closeDeleteModal} type={buttonType.clear} submitType="button"
-                className="!px-4 !py-[0.4rem]" >
+        <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50 p-4">
+          <div className="bg-white rounded-lg shadow-2xl w-full max-w-md p-6">
+            <h2 className="text-xl font-semibold text-gray-900 mb-4">
+              Confirmer la Désactivation
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Voulez-vous vraiment désactiver la catégorie{' '}
+              <span className="font-bold text-gray-900">{selectedCategory.categoryName}</span> ?
+            </p>
+            <div className="flex items-center justify-end gap-3">
+              <BaseButton
+                clickHandler={closeDeleteModal}
+                type={buttonType.default}
+                submitType="button"
+              >
                 Annuler
               </BaseButton>
-              <BaseButton clickHandler={() => handleDelete(selectedCategory)} className="!px-4 !py-[0.4rem]">
+              <BaseButton
+                clickHandler={() => handleDelete(selectedCategory)}
+                type={buttonType.danger}
+              >
                 Confirmer
               </BaseButton>
             </div>
           </div>
         </div>
-      )
+      )}
 
-      }
-      {
-        categoriesLoading && <LoaderLayout />
-      }
-    </div>
+      {categoriesLoading && <LoaderLayout />}
+    </AdminLayout>
   );
 };
 

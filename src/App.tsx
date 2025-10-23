@@ -40,8 +40,10 @@ import SingleInnovationPage from './pages/single-innovation.page'
 import EditProfilePage from './pages/user/edit-profile.page'
 import MyInnovationsPage from './pages/user/my-innovations.page'
 import ManageInnovationsPage from './pages/admin-pages/manage-innovations.page'
+import ManageBlogsPage from './pages/admin-pages/manage-blogs.page'
 import VerificationEmailSentPage from './pages/auth/verification-email-sent.page'
 import VerifyEmailPage from './pages/auth/verify-email.page'
+import DebugAuth from './components/debug-auth.component'
 
 const App = () => {
 
@@ -68,6 +70,8 @@ const App = () => {
 
   return (
     <>
+      {/* 🔍 Composant de Debug - À RETIRER EN PRODUCTION */}
+      <DebugAuth />
       <Routes>
         <Route path='/' element={<MainNavigation />}>
           <Route index element={<LandingPage />} />
@@ -95,6 +99,15 @@ const App = () => {
           <Route path='product/:productId' element={<SingleProductPage />} />
 
         </Route>
+        {/* Routes Admin - Sans UserProfileNavigation */}
+        <Route path='/me/admin' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.MAIN_ADMIN}><DashboardPage /></AdminProtectedRoute>} />
+        <Route path='/me/manage-categories' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.MAIN_ADMIN}><ManageCategoriesPage /></AdminProtectedRoute>} />
+        <Route path='/me/manage-users' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.MAIN_ADMIN}><ManageUsersPage /></AdminProtectedRoute>} />
+        <Route path='/me/manage-products' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.MAIN_ADMIN}><ManageProductsPage /></AdminProtectedRoute>} />
+        <Route path='/me/manage-innovations' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.MAIN_ADMIN}><ManageInnovationsPage /></AdminProtectedRoute>} />
+        <Route path='/me/manage-blogs' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.MAIN_ADMIN}><ManageBlogsPage /></AdminProtectedRoute>} />
+        
+        {/* Routes Utilisateur - Avec UserProfileNavigation */}
         <Route path='/me' element={<AuthProtectedRoute> <UserProfileNavigation /></AuthProtectedRoute>}>
           <Route index element={<ProfilePage />} />
           <Route path='*' element={<NotFoundPage />} />
@@ -105,11 +118,8 @@ const App = () => {
           </Route>
           <Route path='post' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.CO_ADMIN}> <PostProductPage /> </AdminProtectedRoute>} />
           <Route path='edit-product/:productId' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.CO_ADMIN}><EditProductPage /></AdminProtectedRoute>} />
-          <Route path='admin' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.MAIN_ADMIN}><DashboardPage /></AdminProtectedRoute>} />
-          <Route path='manage-categories' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.MAIN_ADMIN}><ManageCategoriesPage /></AdminProtectedRoute>} />
-          <Route path='manage-users' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.MAIN_ADMIN}><ManageUsersPage /></AdminProtectedRoute>} />
-          <Route path='manage-products' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.MAIN_ADMIN}><ManageProductsPage /></AdminProtectedRoute>} />
-          <Route path='manage-innovations' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.MAIN_ADMIN}><ManageInnovationsPage /></AdminProtectedRoute>} />
+          <Route path='create-blog' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.CO_ADMIN}><CreateEditBlogPage /></AdminProtectedRoute>} />
+          <Route path='edit-blog/:blogId' element={<AdminProtectedRoute adminStatus={ADMIN_STATUS.CO_ADMIN}><CreateEditBlogPage /></AdminProtectedRoute>} />
         </Route>
         <Route path='*' element={<NotFoundPage />} />
       </Routes>

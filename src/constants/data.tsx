@@ -372,6 +372,7 @@ export enum ADMIN_ROUTE_PATHS {
     MANAGE_CATEGORIES="/me/manage-categories",
     MANAGE_PRODUCTS="/me/manage-products",
     MANAGE_INNOVATIONS="/me/manage-innovations",
+    MANAGE_BLOGS="/me/manage-blogs",
 }
 
 export const userMenuItems:MenuItem[] = [
@@ -384,6 +385,7 @@ export const adminDashboardRoutes: DashBoardRoute[] = [
     { label: "Gérer les utilisateurs", path: ADMIN_ROUTE_PATHS.MANAGE_USERS, icon: <AiOutlineUser />, description: "Gérez les profils et les permissions des utilisateurs sans effort." },
     { label: "Gérer les catégories", path: ADMIN_ROUTE_PATHS.MANAGE_CATEGORIES, icon: <AiOutlineUnorderedList />, description: "Mettez à jour les catégories de produits d'un simple clic." },
     { label: "Gérer les produits", path: ADMIN_ROUTE_PATHS.MANAGE_PRODUCTS, icon: <AiOutlineInbox />, description: "Gérez les produits en temps réel." },
-    { label: "Gérer les innovations", path: ADMIN_ROUTE_PATHS.MANAGE_INNOVATIONS, icon: <HiOutlineLightBulb />, description: "Gérez les innovations ici." }
+    { label: "Gérer les innovations", path: ADMIN_ROUTE_PATHS.MANAGE_INNOVATIONS, icon: <HiOutlineLightBulb />, description: "Gérez les innovations ici." },
+    { label: "Gérer les blogs", path: ADMIN_ROUTE_PATHS.MANAGE_BLOGS, icon: <AiOutlineInbox />, description: "Créez et gérez les articles de blog." }
 ];
 

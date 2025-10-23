@@ -14,6 +14,6 @@ const firebaseConfig = {
   };
 
 export const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app)
-export const firestoreDB = getFirestore();
+export const auth = getAuth(app);
+export const firestoreDB = getFirestore(app);
 export const firebaseStorage = getStorage(app);

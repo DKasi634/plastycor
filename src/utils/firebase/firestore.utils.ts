@@ -450,3 +450,54 @@ export const fetchUserProductsCount = async(userEmail:string):Promise<number> =>
   return countSnapshot
 }
 
+// Admin Dashboard Statistics Functions
+export const getTotalUsersCount = async (): Promise<number> => {
+  try {
+    const q = query(getFirestoreCollectionRef(FIRESTORE_COLLECTIONS.USERS_COLLECTION));
+    const countSnapshot = (await getCountFromServer(q)).data().count;
+    return countSnapshot;
+  } catch (error) {
+    return 0;
+  }
+}
+
+export const getTotalProductsCount = async (): Promise<number> => {
+  try {
+    const q = query(getFirestoreCollectionRef(FIRESTORE_COLLECTIONS.PRODUCTS_COLLECTION));
+    const countSnapshot = (await getCountFromServer(q)).data().count;
+    return countSnapshot;
+  } catch (error) {
+    return 0;
+  }
+}
+
+export const getTotalInnovationsCount = async (): Promise<number> => {
+  try {
+    const q = query(getFirestoreCollectionRef(FIRESTORE_COLLECTIONS.INNOVATIONS_COLLECTION));
+    const countSnapshot = (await getCountFromServer(q)).data().count;
+    return countSnapshot;
+  } catch (error) {
+    return 0;
+  }
+}
+
+export const getTotalBlogsCount = async (): Promise<number> => {
+  try {
+    const q = query(getFirestoreCollectionRef(FIRESTORE_COLLECTIONS.BLOGS_COLLECTION));
+    const countSnapshot = (await getCountFromServer(q)).data().count;
+    return countSnapshot;
+  } catch (error) {
+    return 0;
+  }
+}
+
+export const getTotalCategoriesCount = async (): Promise<number> => {
+  try {
+    const q = query(getFirestoreCollectionRef(FIRESTORE_COLLECTIONS.CATEGORIES_COLLECTION));
+    const countSnapshot = (await getCountFromServer(q)).data().count;
+    return countSnapshot;
+  } catch (error) {
+    return 0;
+  }
+}
+

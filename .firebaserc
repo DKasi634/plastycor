@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "plastycor-7f583"
+    "default": "plastycor-7f583",
+    "dev": "plastycor-dev"
   }
 }
